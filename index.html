@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proefexamen Geschiedenis</title>
+<style>
+:root{--bg:#f6f2ee;--card:#fff;--ink:#1f2328;--muted:#5d646e;--line:#e5ddd4;--acc:#9a4a2c;--acc-ink:#fff;--soft:#f5e6de;
+--ok:#1d7a46;--okbg:#e7f4ec;--bad:#b42318;--badbg:#fdecea;--nvt:#6b6f76;--nvtbg:#eef0f2;
+--t1:#8a6d3b;--t2:#b5651d;--t3:#9a4a2c;--t4:#2f6f8f;--t5:#3d7d4a;--t6:#6a4c93;--t7:#4f5b66}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--card:#23201d;--ink:#ecebe7;--muted:#a8a29b;--line:#3a3530;--acc:#e09272;--acc-ink:#1a120e;--soft:#3a2820;
+--ok:#4cc38a;--okbg:#16342a;--bad:#f2786c;--badbg:#3b1d1b;--nvt:#a3a7ae;--nvtbg:#2a2d31;
+--t1:#c9a86a;--t2:#e0954f;--t3:#e09272;--t4:#6fb2d4;--t5:#79c08a;--t6:#ad8fd6;--t7:#9aa6b2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+header h1{font-size:1.15rem;margin:0}
+header span{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 8px;font-size:1.4rem}
+p{margin:.4em 0 .8em}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+ul.topics{margin:.3em 0 1em;padding-left:1.2em}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc);background:var(--soft);padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.qtext{font-size:1.05rem}
+.box{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.95rem}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice.sel .k{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.numrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.numrow input{font:inherit;max-width:200px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.numrow input:focus{outline:none;border-color:var(--acc)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+.nvtbtn{margin-top:12px;width:100%;text-align:left;border-style:dashed;color:var(--muted);font-size:.92rem;padding:10px 12px}
+.nvtbtn.sel{border-style:solid;border-color:var(--nvt);background:var(--nvtbg);color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:560px;height:auto;margin:12px auto 4px}
+svg.fig text{font:600 12px system-ui,sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;padding:0;font-size:.8rem;border-radius:8px}
+.dots button.dans{background:var(--soft);border-color:var(--acc)}
+.dots button.nv{background:var(--nvtbg);border-color:var(--nvt)}
+.dots button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rev{border-left:4px solid var(--line);margin-top:14px}
+.rev.ok{border-left-color:var(--ok)}
+.rev.bad{border-left-color:var(--bad)}
+.rev.nv{border-left-color:var(--nvt)}
+.verd{font-weight:700}
+.ok .verd{color:var(--ok)}
+.bad .verd{color:var(--bad)}
+.nv .verd{color:var(--nvt)}
+.ans{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem;background:var(--bg)}
+.rev.ok .ans.mine{background:var(--okbg)}
+.rev.bad .ans.mine{background:var(--badbg)}
+.rev.nv .ans.mine{background:var(--nvtbg)}
+.ans.right{background:var(--okbg)}
+.uitleg{margin-top:10px;font-size:.93rem;color:var(--muted)}
+.hist{font-size:.9rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Proefexamen Geschiedenis</h1><span>1ste jaar</span></header>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+/* ===== Instellingen ===== */
+const NTFY_TOPIC = 'gs1plus-d931ub5nwz';   // uitslagen gaan naar https://ntfy.sh/<topic>
+const KEY = 'gs1_';                          // voorvoegsel voor de opslag in de browser
+const TOPICS = {
+  A:'Tijdvakken en tijdlijn', B:'Rekenen met tijd', C:'Tijdrekening en anachronisme', D:'Domeinen',
+  E:'Ruimte en kaarten', F:'Historische bronnen', G:'Evolutie en de eerste mensachtigen', H:'Mensensoorten'
+};
+const QUOTA = {A:3, B:4, C:2, D:3, E:2, F:4, G:3, H:4};   // 25 vragen
+const NVT = 'nvt';
+
+/* ===== Hulpfuncties ===== */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pickN = (a,n) => shuffle(a).slice(0,n);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = s => String(s).replace(/<\/?(br|div|p|li|ul|ol|table|tr|td|th)\b[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const nl = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');   // 50 000, zoals in de cursus
+
+function mc(text, correct, wrong, uitleg, svg, n=3){
+  const w=[...new Set(wrong)].filter(x=>x!==correct);
+  const ch=shuffle([correct,...pickN(w,n)]);
+  return {type:'mc', text, choices:ch, correct:ch.indexOf(correct), uitleg, svg};
+}
+function fixed(text, choices, correctIdx, uitleg, svg){ return {type:'mc', text, choices, correct:correctIdx, uitleg, svg}; }
+const tf = (text, truth, uitleg) => fixed('<b>Waar of onwaar?</b> '+text, ['Waar','Onwaar'], truth?0:1, uitleg);
+function num(text, answer, unit, uitleg){ return {type:'num', text, answer, unit, uitleg}; }
+
+/* ===== Gegevens ===== */
+const P = ['de prehistorie','het oude nabije oosten','de klassieke oudheid','de middeleeuwen','de vroegmoderne tijd','de moderne tijd','de hedendaagse tijd'];
+const PCOL = ['var(--t1)','var(--t2)','var(--t3)','var(--t4)','var(--t5)','var(--t6)','var(--t7)'];
+/* begin van elk tijdvak: boek (Janus) en blad van de leerkracht */
+const PBEGIN = ['ongeveer 2,3 miljoen jaar geleden','3300 v.C. (± 3500 v.C.)','800 v.C.','476 (± 500)','1492 (± 1450)','1789 (± 1750)','1945'];
+const PJAREN = [[-50000,-30000,-10000,-6000],[-2500,-2000,-1500,-1200],[-300,-100,-50,100,300],[700,900,1000,1200,1300],[1550,1600,1650,1700],[1800,1830,1850,1900,1914],[1960,1975,1989,2000,2020]];
+const jaar = y => y<0 ? (-y>=10000?nl(-y):String(-y))+' v.C.' : String(y);
+const SCHARNIER = [
+ [1,'het ontstaan van het schrift'],[3,'de val van het West-Romeinse Rijk'],
+ [4,'de start van de ontdekkingsreizen'],[5,'het tijdperk van de revoluties (de industriële, de Amerikaanse en de Franse revolutie)'],[6,'het einde van de Tweede Wereldoorlog']
+];
+const DOM = ['Het economische domein','Het politieke domein','Het sociale domein','Het culturele domein'];
+const KOPPEN = [
+ ['Aantal jobs zal deze lente opnieuw stijgen.',0],['Prijs van brood stijgt alweer.',0],['Haven van Antwerpen verwerkt meer containers dan ooit.',0],['Fabriek in Genk sluit: 500 werknemers verliezen hun job.',0],
+ ['Nieuwe regering legt de eed af bij de koning.',1],['Verkiezingen: partij wint fors bij jongeren.',1],['Twee landen sluiten een vredesverdrag.',1],['Parlement keurt nieuwe wet goed.',1],
+ ['Chronisch tekort aan pleegouders in Vlaanderen.',2],['Vrouwen verdienen nog altijd minder dan mannen voor hetzelfde werk.',2],['Steeds meer ouderen leven alleen.',2],['Actie tegen discriminatie bij het zoeken naar een woning.',2],
+ ['Red Lions wereldkampioen hockey!',3],['Jonge Russische dirigent voor Vlaamse Opera.',3],['Het DNA van de neanderthaler volledig ontcijferd.',3],['Aantal priesterroepingen stijgt weer.',3],['Nieuw museum voor moderne kunst opent de deuren.',3]
+];
+const DOMOMSCHR = [
+ [0,'Mensen moeten in de eerste plaats overleven: werken, voedsel en een inkomen.'],
+ [1,'Een groep moet bestuurd worden: afspraken, leiders, conflicten oplossen.'],
+ [2,'Niet iedereen heeft dezelfde rechten of status: groepen, discriminatie.'],
+ [3,'Wat niet levensnoodzakelijk is, maar het leven aangenaam en interessant maakt: kunst, sport, religie, wetenschap.']
+];
+const SCHAAL = [['lokaal','je eigen dorp, gemeente of stad'],['regionaal','een breder gebied, zoals een provincie'],['continentaal','een volledig continent'],['globaal','de hele wereld']];
+const SCHAALVB = [
+ ['Een oude postkaart toont een windmolen in de gemeente Keerbergen.',0],['De kermis in jouw dorp viert haar 100e editie.',0],['Een plan van de straten van één stad.',0],
+ ['Vlaanderen is bekend om zijn streekbieren.',1],['Een kaart van de provincie Antwerpen.',1],['Een kaart van de staat Californië.',1],
+ ['Een kaart van het Romeinse Rijk in Europa.',2],['De verspreiding van de Homo erectus van Afrika naar Azië en Europa.',2],
+ ['In de Eerste Wereldoorlog vochten soldaten uit alle werelddelen mee.',3],['Een wereldkaart met de reis van Darwin rond de aarde.',3],['De verspreiding van de Homo sapiens over de hele wereld.',3]
+];
+const BRONNEN = [
+ ['een dagboek','geschreven'],['een brief','geschreven'],['een krant','geschreven'],['een geboorteakte','geschreven'],['een wet','geschreven'],['een historische kaart','geschreven'],['een handschrift uit 1458','geschreven'],
+ ['een interview met een getuige','gesproken'],['een kinderliedje','gesproken'],['een verhaal van oudere mensen','gesproken'],['een opname van oude liederen','gesproken'],
+ ['een ruïne','materieel'],['een Romeinse munt','materieel'],['een vuistbijl','materieel'],['een schilderij','materieel'],['een foto','materieel'],['een soldatenhelm','materieel'],['een veenlijk','materieel']
+];
+const BSOORT = {geschreven:'Een geschreven bron', gesproken:'Een gesproken (ongeschreven) bron', materieel:'Een materiële (ongeschreven) bron'};
+const SOORTEN = ['de Australopithecus','de Homo habilis','de Homo erectus','de Homo sapiens'];
+
+/* ===== Figuren ===== */
+const svgW = (w,h,inner) => `<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+function tijdbandFig(nums){
+  const W=[118,74,68,74,62,62,62]; let x=6, s='';
+  W.forEach((w,i)=>{ s+=`<polygon points="${x},10 ${x+w},10 ${x+w+10},32 ${x+w},54 ${x},54 ${x+10},32" fill="${PCOL[i]}" opacity=".9"/>`+
+    `<text x="${x+w/2+5}" y="37" text-anchor="middle" fill="#fff" style="font-size:16px">${nums?i+1:''}</text>`; x+=w; });
+  return svgW(x+20,64,s);
+}
+function stamboomFig(){
+  const rows=[['Australopithecus',4,2],['Homo habilis',2.4,1.5],['Homo erectus',1.9,0.15],['Homo sapiens',0.3,0]];
+  const X=m=>40+(4.2-m)/4.2*460; let s='';
+  [4,3,2,1,0].forEach(m=>{ s+=`<line x1="${X(m)}" y1="14" x2="${X(m)}" y2="150" stroke="var(--line)"/><text x="${X(m)}" y="166" text-anchor="middle" fill="var(--muted)">${m?m+' milj.':'nu'}</text>`; });
+  rows.forEach(([n,a,b],i)=>{ const y=30+i*32; s+=`<rect x="${X(a)}" y="${y-9}" width="${X(b)-X(a)}" height="18" rx="5" fill="${PCOL[i+2]}"/><text x="${X(a)-4}" y="${y+4}" text-anchor="end" fill="var(--ink)">${['A','B','C','D'][i]}</text>`; });
+  return svgW(520,176,s);
+}
+
+/* ===== Vragenbank ===== */
+const BANK = {
+A:[
+ ()=>{ const i=rnd(0,6);
+   return mc('Bekijk de tijdband. Welk tijdvak is <b>nummer '+(i+1)+'</b>?', cap(P[i]), P.map(cap),
+     'De volgorde is: 1 prehistorie, 2 oude nabije oosten, 3 klassieke oudheid, 4 middeleeuwen, 5 vroegmoderne tijd, 6 moderne tijd, 7 hedendaagse tijd.', tijdbandFig(true)); },
+ ()=>{ const i=rnd(0,6), y=pick(PJAREN[i]);
+   return mc(`In welk tijdvak valt het jaar <b>${jaar(y)}</b>?`, cap(P[i]), P.map(cap),
+     `${jaar(y)} valt in ${P[i]}. Dat tijdvak begint ${PBEGIN[i]}${i<6?' en eindigt bij het begin van '+P[i+1]:' en loopt tot nu'}.`); },
+ ()=>{ const i=rnd(1,6);
+   return mc(`Wanneer ${i===3?'beginnen':'begint'} <b>${P[i]}</b>?`, PBEGIN[i], PBEGIN,
+     'Begin van de tijdvakken: prehistorie ± 2,3 miljoen jaar geleden, oude nabije oosten 3300 v.C. (± 3500 v.C.), klassieke oudheid 800 v.C., middeleeuwen 476 (± 500), vroegmoderne tijd 1492 (± 1450), moderne tijd 1789 (± 1750), hedendaagse tijd 1945. Het getal tussen haakjes is de afgeronde versie van je blad.'); },
+ ()=>{ const [i,t]=pick(SCHARNIER);
+   return mc(`Welk tijdvak begint met dit <b>scharniermoment</b>: ${t}?`, cap(P[i]), P.slice(1).map(cap),
+     `Een scharnierpunt is een belangrijke gebeurtenis tussen twee tijdvakken. ${cap(t)} is het begin van ${P[i]}.`); },
+ ()=>{ const k=pick([[0,'het langste'],[6,'het kortste']]);
+   return mc(`Welk tijdvak is <b>${k[1]}</b>?`, cap(P[k[0]]), P.map(cap),
+     'De prehistorie duurt het langst (ongeveer 2,3 miljoen jaar). De tijdvakken worden steeds korter; de hedendaagse tijd (sinds 1945) is het kortst.'); },
+ ()=>mc('Wat is een <b>scharnierpunt</b> (scharniermoment)?','Een belangrijke gebeurtenis die het einde van een tijdvak en het begin van een nieuw tijdvak aanduidt',
+   ['Het midden van een tijdvak','Een fout tegen de tijd','Het jaar 1 in de christelijke tijdrekening'],
+   'Tussen twee tijdvakken ligt altijd een scharnierpunt, bv. de val van het West-Romeinse Rijk tussen de klassieke oudheid en de middeleeuwen.'),
+ ()=>mc('Welke twee tijdvakken bestuderen jullie dit jaar?','De prehistorie en het oude nabije oosten',
+   ['De middeleeuwen en de vroegmoderne tijd','De klassieke oudheid en de middeleeuwen','De moderne tijd en de hedendaagse tijd'],
+   'Dit jaar bestuderen jullie de prehistorie en het oude nabije oosten.'),
+ ()=>mc('Wanneer begint de tijdlijn die je in de cursus gebruikt?','Ongeveer 2,3 miljoen jaar geleden, toen de eerste mensensoort verscheen',
+   ['In het jaar 1, bij de geboorte van Christus','Ongeveer 13,7 miljard jaar geleden, bij de oerknal','Ongeveer 3,8 miljard jaar geleden, bij de eerste eencelligen'],
+   'De tijdlijn begint zo’n 2,3 miljoen jaar geleden, met de eerste mensensoort (Homo habilis).'),
+],
+B:[
+ ()=>{ const vc=Math.random()<.35; let y=vc?rnd(1,39)*100+pick([0,rnd(1,99)]):rnd(1,20)*100+pick([0,0,rnd(1,99)]); if(!vc) y=Math.min(y,2099); if(y===0) y=100;
+   const c=y%100===0?y/100:Math.floor(y/100)+1, s=vc?' v.C.':'';
+   const lab=(n,v)=>`${n}e eeuw${v?' v.C.':''}`;
+   const wrong=[lab(c+1,vc),lab(c-1,vc),lab(c,!vc)].filter(x=>!/^0e/.test(x));
+   return mc(`In welke eeuw valt het jaar <b>${String(y)}${s}</b>?`, lab(c,vc), [...wrong, lab(c+2,vc)],
+     y%100===0?`${String(y)} eindigt op twee nullen: schrap de laatste twee cijfers. Wat overblijft is de eeuw: de ${c}e eeuw${s}.`
+              :`${String(y)} eindigt niet op twee nullen: schrap de laatste twee cijfers (${Math.floor(y/100)}) en tel er 1 bij: de ${c}e eeuw${s}.`); },
+ ()=>{ const vc=Math.random()<.35; let y=vc?rnd(1,39)*100+rnd(1,99):rnd(1,20)*100+rnd(1,99); if(!vc) y=Math.min(y,2099);
+   const c=Math.floor(y/100)+1, s=vc?' v.C.':'';
+   const lab=(n,v)=>`${n}e eeuw${v?' v.C.':''}`;
+   return mc(`In welke eeuw valt het jaar <b>${String(y)}${s}</b>?`, lab(c,vc), [lab(c-1,vc),lab(c+1,vc),lab(c,!vc)].filter(x=>!/^0e/.test(x)),
+     `${String(y)} eindigt niet op twee nullen: schrap de laatste twee cijfers (${Math.floor(y/100)}) en tel er 1 bij: de ${c}e eeuw${s}.`); },
+ ()=>{ const c=rnd(2,20), vc=Math.random()<.3, s=vc?' v.C.':'';
+   const good=(c-1)*100+rnd(1,99);
+   const bad=[ (c-2)*100+rnd(1,99), c*100+rnd(1,99), (c-1)*100 ].filter(x=>x>0);
+   return mc(`Welk jaartal valt in de <b>${c}e eeuw${s}</b>?`, String(good)+s, bad.map(x=>String(x)+s),
+     `De ${c}e eeuw${s} loopt van ${String((c-1)*100+1)} tot en met ${String(c*100)}${s}. Let op: ${String((c-1)*100)} hoort nog bij de ${c-1}e eeuw.`); },
+ ()=>{ const k=pick([['een decennium',10],['een eeuw',100],['een millennium',1000],['een halve eeuw',50],['2 decennia',20],['3 millennia',3000],['een half millennium',500]]);
+   return num(`Hoeveel jaar is <b>${k[0]}</b>?`, k[1], 'jaar', 'Een decennium = 10 jaar, een eeuw = 100 jaar, een millennium = 1000 jaar.'); },
+ ()=>{ let a,b,c,d,s1,s2,s3,tot; do{ a=rnd(1,5); b=rnd(1,9); c=rnd(1,9); d=rnd(1,9); s1=pick([1,-1]); s2=pick([1,-1]); s3=pick([1,-1]); tot=a*1000+s1*b*100+s2*c*10+s3*d; }while(tot<=0);
+   const t=x=>x<0?' − ':' + ', w=(n,e,m)=>`${n} ${n===1?e:m}`;
+   return num(`Reken uit: <b>${w(a,'millennium','millennia')}${t(s1)}${w(b,'eeuw','eeuwen')}${t(s2)}${w(c,'decennium','decennia')}${t(s3)}${d} jaar</b>`, tot, 'jaar',
+     `${a*1000}${t(s1)}${b*100}${t(s2)}${c*10}${t(s3)}${d} = ${tot} jaar`); },
+ ()=>{ let a=rnd(1,4), b=rnd(1,9), c=rnd(0,9), tot=a*1000+b*100+c*10;
+   const w=(n,e,m)=>`${n} ${n===1?e:m}`;
+   return num(`Reken uit: <b>${w(a,'millennium','millennia')} + ${w(b,'eeuw','eeuwen')} + ${w(c,'decennium','decennia')}</b>`, tot, 'jaar', `${a*1000} + ${b*100} + ${c*10} = ${tot} jaar`); },
+ ()=>tf('Het jaar 0 bestaat niet: na het jaar 1 v.C. komt meteen het jaar 1.', true, 'Waar. Op de tijdlijn volgt het jaar 1 meteen op 1 v.C. Er is geen jaar 0.'),
+ ()=>{ const y=pick([1299,1302,1450,1900,1001,999,2000,2024]);
+   const m=y%1000===0?y/1000:Math.floor(y/1000)+1;
+   return mc(`In welk <b>millennium</b> valt het jaar ${y}?`, `het ${m}e millennium`, [1,2,3].map(x=>`het ${x}e millennium`),
+     `Een millennium is 1000 jaar. Het 1e millennium loopt van 1 tot 1000, het 2e van 1001 tot 2000, het 3e vanaf 2001. ${y} valt dus in het ${m}e millennium.`); },
+],
+C:[
+ ()=>{ const r=pick([['christelijke','de geboorte van Christus'],['joodse','de schepping van de wereld volgens het joodse geloof (3761 v.C.)'],['islamitische','de vlucht van Mohammed van Mekka naar Medina (622)']]);
+   return mc(`Wat is het beginpunt van de <b>${r[0]} tijdrekening</b>?`, cap(r[1]), ['De geboorte van Christus','De schepping van de wereld volgens het joodse geloof (3761 v.C.)','De vlucht van Mohammed van Mekka naar Medina (622)','De eerste Olympische Spelen (776 v.C.)'],
+     'Christelijk: geboorte van Christus. Joods: 3761 v.C., de schepping volgens het joodse geloof. Islamitisch: 622, de vlucht van Mohammed van Mekka naar Medina.'); },
+ ()=>mc('Welke tijdrekening is wereldwijd het meest verspreid?','De christelijke tijdrekening',['De joodse tijdrekening','De islamitische tijdrekening','De tijdrekening van de oude Grieken'],
+   'De christelijke tijdrekening, met de geboorte van Christus als beginpunt, is het meest verspreid. Afspraken over tijd hebben vaak met religie te maken.'),
+ ()=>mc('Wat is een <b>anachronisme</b>?','Een fout tegen de tijd: iets staat in een tijdvak waar het niet hoort',
+   ['Een belangrijke gebeurtenis tussen twee tijdvakken','Een kaart van de hele wereld','Een bron uit de prehistorie'],
+   'Een anachronisme is een fout tegen de tijd, bv. een holbewoner die met een auto rijdt (de Flintstones) of dinosaurussen samen met mensen.'),
+ ()=>{ const s=pick([['Een prehistorische jager vecht met een dinosaurus.',true],['Een Romeinse soldaat kijkt op zijn polshorloge.',true],['Soldaten in de Eerste Wereldoorlog kijken televisie in de loopgraaf.',true],['Een soldaat in de Eerste Wereldoorlog drinkt uit een plastic fles.',true],['Een soldaat in de Eerste Wereldoorlog draagt een gasmasker.',false],['In de Eerste Wereldoorlog ligt er prikkeldraad tussen de loopgraven.',false],['Een prehistorische mens maakt een vuistbijl.',false]]);
+   return fixed(`Is dit een <b>anachronisme</b>?<br>${s[0]}`, ['Ja, dit is een anachronisme','Nee, dit kan echt zo geweest zijn'], s[1]?0:1,
+     s[1]?'Dit is een fout tegen de tijd: dat bestond toen nog niet (of niet meer).':'Dit kan kloppen: dat bestond in die periode al.'); },
+ ()=>mc('Wat is het verschil tussen <b>verleden</b> en <b>geschiedenis</b>?','Het verleden is alles wat vroeger gebeurde. Geschiedenis probeert dat verleden te reconstrueren met bronnen.',
+   ['Er is geen verschil: het zijn twee woorden voor hetzelfde','Geschiedenis is alles wat vroeger gebeurde, het verleden is wat in boeken staat','Het verleden gaat alleen over de prehistorie'],
+   'Verleden = wat vroeger gebeurd is. Geschiedenis probeert dat zo goed mogelijk te reconstrueren aan de hand van bronnen. Daarom is geschiedenis nooit 100 % zeker.'),
+ ()=>{ const k=pick([['de leeftijd van het heelal','ongeveer 13,7 miljard jaar'],['hoe lang de mens al bestaat','ongeveer 2,3 miljoen jaar']]);
+   return mc(`Wat zegt je cursus over <b>${k[0]}</b>?`, cap(k[1]), ['Ongeveer 13,7 miljard jaar','Ongeveer 2,3 miljoen jaar','Ongeveer 6000 jaar','Ongeveer 40 000 jaar'],
+     'Het heelal ontstond met de oerknal (big bang), ongeveer 13,7 miljard jaar geleden. De eerste mensensoort verscheen pas zo’n 2,3 miljoen jaar geleden: de mens bestaat dus nog maar heel kort.'); },
+],
+D:[
+ ()=>{ const k=pick(KOPPEN);
+   return fixed(`Bij welk domein hoort deze krantenkop het best?<br><b>“${k[0]}”</b>`, DOM, k[1],
+     ['Het gaat over werk, geld of handel: het economische domein.','Het gaat over bestuur, wetten, politiek of conflicten: het politieke domein.','Het gaat over rechten, status of groepen in de samenleving: het sociale domein.','Het gaat over sport, kunst, religie of wetenschap: het culturele domein.'][k[1]]); },
+ ()=>{ const k=pick(KOPPEN);
+   return fixed(`Bij welk domein hoort deze krantenkop het best?<br><b>“${k[0]}”</b>`, DOM, k[1],
+     ['Het gaat over werk, geld of handel: het economische domein.','Het gaat over bestuur, wetten, politiek of conflicten: het politieke domein.','Het gaat over rechten, status of groepen in de samenleving: het sociale domein.','Het gaat over sport, kunst, religie of wetenschap: het culturele domein.'][k[1]]); },
+ ()=>{ const d=pick(DOMOMSCHR);
+   return fixed(`Welk domein wordt hier omschreven?<br><b>${d[1]}</b>`, DOM, d[0], `Dat is ${DOM[d[0]].toLowerCase()}.`); },
+ ()=>mc('Waarom kan je sommige zaken bij meer dan één domein indelen?','Er is een samenhang tussen alle domeinen: ze zijn niet volledig van elkaar gescheiden.',
+   ['Omdat de domeinen elk jaar veranderen','Omdat er maar twee domeinen bestaan','Dat kan niet: alles hoort bij precies één domein'],
+   'De domeinen hangen samen. De minister van Economie hoort bv. bij het politieke én het economische domein.'),
+ ()=>{ const d=pick([['sport',3],['religie',3],['wetenschap',3],['handel',0],['werk en loon',0],['verkiezingen',1],['oorlog en vrede',1],['discriminatie',2],['rechten van vrouwen',2]]);
+   return fixed(`Bij welk domein hoort <b>${d[0]}</b>?`, DOM, d[1], `${cap(d[0])} hoort bij ${DOM[d[1]].toLowerCase()}.`); },
+],
+E:[
+ ()=>{ const v=pick(SCHAALVB);
+   return fixed(`Is dit lokaal, regionaal, continentaal of globaal?<br><b>${v[0]}</b>`, SCHAAL.map(s=>cap(s[0])), v[1], `${cap(SCHAAL[v[1]][0])}: het gaat over ${SCHAAL[v[1]][1]}.`); },
+ ()=>{ const s=pick(SCHAAL);
+   return mc(`Wanneer spreek je over <b>${s[0]}</b>?`, `Als het gaat over ${s[1]}`, SCHAAL.map(x=>`Als het gaat over ${x[1]}`),
+     'Lokaal: je eigen dorp of stad. Regionaal: een breder gebied, bv. een provincie. Continentaal: een volledig continent. Globaal: de hele wereld.'); },
+ ()=>{ const r=Math.random()<.5;
+   return mc(`Wat betekent <b>${r?'ruraal':'verstedelijkt'}</b> gebied?`, r?'Een dunbevolkt gebied met landbouw als belangrijkste activiteit':'Een dichtbevolkt gebied met steden en veel verschillende beroepen',
+     [r?'Een dichtbevolkt gebied met steden en veel verschillende beroepen':'Een dunbevolkt gebied met landbouw als belangrijkste activiteit','Een gebied onder water','Een gebied waar niemand woont'],
+     'Ruraal = landelijk, dunbevolkt, vooral landbouw. Verstedelijkt = steden, ontstaan door bevolkingsgroei en veel verschillende beroepen.'); },
+ ()=>mc('Waarvoor dient de <b>legende</b> van een kaart?','Ze vertelt hoe je de kaart moet lezen: wat de kleuren en symbolen betekenen',
+   ['Ze vertelt een verhaal uit de oudheid','Ze geeft de naam van de maker van de kaart','Ze toont waar het noorden ligt'],
+   'De legende legt uit wat de kleuren, lijnen en symbolen op de kaart betekenen.'),
+ ()=>tf('Een kaart toont de wereld altijd precies zoals ze is.', false, 'Onwaar. Een kaart is een projectie van de wereld: een voorstelling, geen exacte kopie. Een Amerikaanse wereldkaart zet bv. Amerika in het midden.'),
+ ()=>mc('Op welke manier had de omgeving invloed op de mens?','Mensen stichtten nederzettingen naast rivieren, die later uitgroeiden tot steden.',
+   ['Mensen polderden stukken zee in.','Mensen kapten bossen.','Mensen verlegden rivieren.'],
+   'Naast rivieren was er water, voedsel en vervoer: daar stichtten mensen nederzettingen. De andere antwoorden zijn voorbeelden van hoe de mens de omgeving beïnvloedde.'),
+],
+F:[
+ ()=>{ const b=pick(BRONNEN);
+   return fixed(`Wat voor bron is <b>${b[0]}</b>?`, Object.values(BSOORT), Object.keys(BSOORT).indexOf(b[1]),
+     'Geschreven bronnen: dagboek, brief, krant, wet, kaart … Gesproken bronnen: interview, liedje, verhalen van ouderen, tradities … Materiële bronnen: gebouwen, ruïnes, werktuigen, munten, foto’s, schilderijen …'); },
+ ()=>{ const b=pick(BRONNEN);
+   return fixed(`Wat voor bron is <b>${b[0]}</b>?`, Object.values(BSOORT), Object.keys(BSOORT).indexOf(b[1]),
+     'Geschreven bronnen: dagboek, brief, krant, wet, kaart … Gesproken bronnen: interview, liedje, verhalen van ouderen, tradities … Materiële bronnen: gebouwen, ruïnes, werktuigen, munten, foto’s, schilderijen …'); },
+ ()=>{ const s=pick([['Een helm van een Franse soldaat uit de Tweede Wereldoorlog',0],['Een foto van soldaten bij een massagraf in 1890',0],['Een handschrift uit de 15e eeuw',0],['Een schoolboek over de prehistorie, geschreven in 1978',1],['Een documentaire over de Belgische kolonie',1],['Een fictieserie over Rome uit 2005',1]]);
+   return fixed(`Is dit een historische bron of een historisch werk?<br><b>${s[0]}</b>`, ['Een historische bron','Een historisch werk'], s[1],
+     'Een historische bron is een materiële, geschreven of gesproken getuigenis uit het verleden. Een historisch werk is het resultaat van onderzoek naar bronnen (boek, documentaire, artikel …).'); },
+ ()=>{ const p=Math.random()<.5;
+   return mc(`Wat is een <b>${p?'primaire':'secundaire'}</b> bron?`, p?'Een bron die uit eerste hand informatie geeft, van iemand die het zelf meemaakte':'Een bron van iemand die geen getuige was en achteraf over het verleden schrijft of vertelt',
+     [p?'Een bron van iemand die geen getuige was en achteraf over het verleden schrijft of vertelt':'Een bron die uit eerste hand informatie geeft, van iemand die het zelf meemaakte','Een bron die altijd betrouwbaar is','Een bron die alleen uit de prehistorie komt'],
+     'Primair: uit eerste hand, rechtstreeks uit het verleden. Secundair: gemaakt door iemand die geen getuige was, achteraf.'); },
+ ()=>{ const k=pick([['bruikbaar','Helpt de bron om een antwoord te krijgen op de historische vraag?'],['betrouwbaar','Is wat er in de bron staat correct?'],['representatief','Staat in de bron de mening van de meerderheid van een volk of groep?']]);
+   return mc(`Wanneer is een bron <b>${k[0]}</b>?`, k[1], ['Helpt de bron om een antwoord te krijgen op de historische vraag?','Is wat er in de bron staat correct?','Staat in de bron de mening van de meerderheid van een volk of groep?','Is de bron ouder dan 100 jaar?'],
+     'Bruikbaar: helpt de bron voor de vraag? Betrouwbaar: klopt wat erin staat? Representatief: geeft ze de mening van de meerderheid weer?'); },
+ ()=>{ const s=pick([['Een primaire bron is altijd het betrouwbaarst.',false,'Onwaar. Ook iemand die erbij was, kan zich vergissen of liegen.'],['Een bron die niet betrouwbaar is, is automatisch onbruikbaar.',false,'Onwaar. Ook een onbetrouwbare bron kan bruikbaar zijn, bv. om te tonen wat mensen toen dachten.'],['Een historisch werk kan later zelf een historische bron worden.',true,'Waar. Een oud schoolboek is nu bv. een bron over hoe men vroeger les gaf.'],['Historische bronnen zijn altijd betrouwbaarder dan historische werken.',false,'Onwaar. Je moet elke bron en elk werk kritisch beoordelen.']]);
+   return tf(s[0],s[1],s[2]); },
+ ()=>mc('Je leest op internet dat archeologen een menselijk skelet van 5,3 meter lang vonden. Wat doe je best?','De bron controleren: wie schreef dit, staat het ook op betrouwbare sites, klopt de informatie?',
+   ['Het meteen geloven, want het staat op een nieuwssite','Het zo snel mogelijk delen met je vrienden','Niets, want internet is altijd juist'],
+   'Dit is fake news. Onderzoek een bron altijd: wie is de auteur, waar komt het vandaan en vinden andere betrouwbare bronnen hetzelfde?'),
+ ()=>mc('Wat doet je bij <b>stap 1</b> van het bronnenonderzoek?','Je stelt een historische vraag: die speelt zich af op een bepaalde plaats, in het verleden en in een bepaald domein.',
+   ['Je zoekt uit of de bron primair of secundair is.','Je beoordeelt of de bron betrouwbaar is.','Je zoekt wie de auteur van de bron is.'],
+   'Stap 1: historische vraag. Stap 2: bronnen en werken. Stap 3: welke soort bron. Stap 4: primair of secundair. Stap 5: analyse (wie, wat, waar, wanneer, hoe, waarom). Stap 6: bruikbaar, betrouwbaar, representatief?'),
+],
+G:[
+ ()=>mc('Wie ontwikkelde in de 19e eeuw de <b>evolutieleer</b>?','Charles Darwin',['Christoffel Columbus','Albert Einstein','Julius Caesar'],
+   'Charles Darwin reisde vanaf 1831 met het schip HMS Beagle en schreef in 1859 “On the Origin of Species” (Over het ontstaan van soorten).'),
+ ()=>mc('Wat zegt de theorie van de <b>natuurlijke selectie</b>?','De organismen die het best aangepast zijn aan hun omgeving, overleven en geven hun kenmerken door.',
+   ['De sterkste dieren eten alle andere dieren op.','Mensen kiezen welke dieren mogen overleven.','Alle organismen hebben evenveel kans om te overleven.'],
+   'Natuurlijke selectie: de best aangepaste organismen hebben meer kans om te overleven en zich voort te planten. Zo veranderen soorten heel traag.'),
+ ()=>tf('Volgens de evolutieleer stamt de mens af van de aap.', false, 'Onwaar. Mensen zijn niet uit apen geëvolueerd. Mensen en mensapen hebben een gemeenschappelijke voorouder.'),
+ ()=>mc('Wat gebeurde er zo’n 14 miljoen jaar geleden in Oost-Afrika?','Er ontstond een brede kloof, de riftvallei. Ten oosten ervan werd de jungle een savanne.',
+   ['Er sloeg een komeet in en stierven de dinosaurussen uit.','De eerste mensen verlieten Afrika.','Het klimaat werd overal in Afrika vochtiger.'],
+   'Door de riftvallei veranderde het klimaat. Ten oosten ontstond een savanne. Daar begonnen aapachtigen rechtop te lopen: de Australopithecus.'),
+ ()=>mc('Waarom begonnen de voorlopers van de mens in de savanne <b>rechtop</b> te lopen?','Zo konden ze over het hoge gras kijken waar voedsel en gevaar was, en hadden ze hun handen vrij.',
+   ['Omdat ze in bomen wilden klimmen.','Omdat het in de savanne altijd regende.','Omdat ze zo sneller konden zwemmen.'],
+   'In de savanne was rechtop lopen een voordeel: beter zicht, handen vrij om dingen te dragen of werktuigen te maken. Dat is natuurlijke selectie.'),
+ ()=>mc('Waarom vind je de rechtop lopende Australopithecus enkel <b>ten oosten</b> van de riftvallei?','Ten westen bleef de omgeving jungle, dus daar hoefden de aapachtigen zich niet aan te passen.',
+   ['Ten westen was er geen voedsel.','De Australopithecus kon niet zwemmen.','Ten westen woonden al mensen.'],
+   'Alleen in het oosten veranderde de jungle in savanne. Daar pasten de aapachtigen zich aan en gingen ze rechtop lopen.'),
+ ()=>{ const w=Math.random()<.5;
+   return mc(`Wat is een <b>${w?'hominide':'savanne'}</b>?`, w?'Een mensachtige: een voorloper van de mens, zoals de Australopithecus':'Een droog grasland met hier en daar een boom',
+     [w?'Een droog grasland met hier en daar een boom':'Een mensachtige: een voorloper van de mens, zoals de Australopithecus','Een dicht, vochtig regenwoud','Een stuk gereedschap uit steen'],
+     'Hominide = mensachtige. Savanne = grasland met verspreide bomen, ontstaan in Oost-Afrika na de vorming van de riftvallei.'); },
+ ()=>mc('Wie bestudeert vooral de prehistorie, de tijd zonder schrift?','Archeologen, aan de hand van materiële bronnen',['Geschiedkundigen, aan de hand van geschreven bronnen','Journalisten, aan de hand van kranten','Sterrenkundigen, aan de hand van sterren'],
+   'Geschiedenis werkt met geschreven bronnen. De eerste mensen hadden nog geen schrift, dus bestudeert de archeologie die periode met materiële bronnen.'),
+ ()=>mc('Hoe noemden ze het vrij volledige skelet van een vrouwelijke Australopithecus dat in 1974 werd gevonden?','Lucy',['Harriet','Eva','Mammoet'],'Lucy leefde ongeveer 3,18 miljoen jaar geleden.'),
+],
+H:[
+ ()=>mc('Wat is de <b>eerste mensensoort</b> (Homo)?','De Homo habilis',['De Australopithecus','De Homo erectus','De Homo sapiens'],
+   'De Australopithecus liep al rechtop, maar is een mensachtige. De Homo habilis (vanaf ± 2,3 miljoen jaar geleden) was de eerste mens.'),
+ ()=>mc('Waardoor onderscheidt een <b>mens</b> zich van een mensachtige?','De mens maakte doelbewust werktuigen; ook taal en cultuur horen erbij.',
+   ['De mens liep als eerste rechtop.','De mens had als eerste haar.','De mens leefde als eerste in Afrika.'],
+   'De Australopithecus liep ook al rechtop. Het verschil: de mens maakte doelbewust werktuigen, en had taal en cultuur.'),
+ ()=>{ const n=pick([['Homo habilis','handige mens'],['Homo erectus','rechtoplopende mens'],['Homo sapiens','wetende mens']]);
+   return mc(`Wat betekent <b>${n[0]}</b>?`, cap(n[1]), ['Handige mens','Rechtoplopende mens','Wetende mens','Zuidelijke aap'], `${n[0]} betekent “${n[1]}”.`); },
+ ()=>mc('Welke mensensoort verliet als <b>eerste Afrika</b> en trok naar Azië en Europa?','De Homo erectus',['De Homo habilis','De Australopithecus','De neanderthaler'],
+   'De Homo erectus trok als eerste uit Afrika. Met vuur en de vuistbijl overleefde hij in een ander klimaat.'),
+ ()=>{ const c=pick([['Ik loop rechtop om over de savanne te kijken, maar ik maak nog geen werktuigen.',0],['Met mijn vrije handen maak ik werktuigen uit steen. Ik blijf in Afrika.',1],['Ik loop lange afstanden en trek als eerste uit Afrika naar Azië en Europa. Ik gebruik vuur en de vuistbijl.',2],['Ik spreek, reken en bedenk oplossingen. Ik verspreid me over de hele wereld.',3]]);
+   return fixed(`Wie zegt dit?<br><b>“${c[0]}”</b>`, SOORTEN.map(cap), c[1], ['Dat is de Australopithecus, een mensachtige.','Dat is de Homo habilis, de handige mens.','Dat is de Homo erectus, de rechtoplopende mens.','Dat is de Homo sapiens, de wetende mens.'][c[1]]); },
+ ()=>{ const i=rnd(0,3);
+   return fixed(`Bekijk de stamboom. Welke balk is <b>${SOORTEN[i]}</b>?`, ['Balk A','Balk B','Balk C','Balk D'], i,
+     'De volgorde is: Australopithecus (A), Homo habilis (B), Homo erectus (C), Homo sapiens (D).', stamboomFig()); },
+ ()=>{ const ord=['Australopithecus','Homo habilis','Homo erectus','Homo sapiens'], ok=ord.join(' → '); const w=new Set();
+   while(w.size<3){ const s=shuffle(ord).join(' → '); if(s!==ok) w.add(s); }
+   return mc('Wat is de juiste volgorde, van oud naar recent?', ok, [...w], 'Australopithecus → Homo habilis → Homo erectus → Homo sapiens.'); },
+ ()=>mc('Wat gebeurde er met de <b>neanderthaler</b>?','Hij stierf zo’n 35 000 jaar geleden uit.',['Hij leeft vandaag nog in Europa.','Hij evolueerde tot de Australopithecus.','Hij verliet als eerste Afrika.'],
+   'De neanderthaler evolueerde uit de Homo sapiens maar stierf uit. Wij, de Homo sapiens sapiens (moderne mens), overleefden.'),
+ ()=>mc('Hoe komt het dat hedendaagse mensen er uiterlijk verschillend uitzien?','Vooral door de verschillen in klimaat op aarde',['Omdat ze van verschillende mensapen afstammen','Door wat ze eten als kind','Omdat ze een andere taal spreken'],
+   'De uiterlijke verschillen tussen mensentypes zijn vooral het gevolg van de klimaatverschillen op aarde.'),
+ ()=>{ const b=pick([['Een tekening van een behaarde, wilde holbewoner met een knots.',1],['Onderzoek toont dat neanderthalers voor hun zieken en gewonden zorgden.',0],['Neanderthalers maakten grotschilderingen: ze waren de eerste kunstenaars in Europa.',0],['Iemand noemt een onbeleefde zakenman “een neanderthaler”.',1],['Neanderthalers begroeven hun doden.',0]]);
+   return fixed(`Geeft deze bron een positief of een negatief beeld van de neanderthaler?<br><b>${b[0]}</b>`, ['Positief beeld','Negatief beeld'], b[1],
+     b[1]?'Dit toont de neanderthaler als dom of wild: een negatief beeld (cliché).':'Dit toont de neanderthaler als slim, zorgzaam of creatief: een positief beeld.'); },
+],
+};
+
+/* ===== Examen opbouwen ===== */
+function buildExam(){
+  const qs=[];
+  for(const t of Object.keys(QUOTA)){
+    shuffle(BANK[t].map((_,i)=>i)).slice(0,QUOTA[t]).forEach(i=>{
+      let q, tries=0;
+      do { q=BANK[t][i](); tries++; } while(tries<15 && qs.some(o=>plain(o.text)===plain(q.text)));
+      q.topic=t; q.gid=t+i; qs.push(q); });
+  }
+  return qs;
+}
+const parseNum = s => { if(s==null) return NaN; const t=String(s).replace(/[\s. ]/g,'').replace(',','.').replace(/jaar$/i,''); return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):NaN; };
+const isAnswered = a => a!=null && !(typeof a==='string' && !a.trim());
+function isCorrect(q,a){ if(a===NVT||!isAnswered(a)) return false; if(q.type==='mc') return a===q.correct; return parseNum(a)===q.answer; }
+const fmtAnswer = (q,a) => !isAnswered(a)?'—':a===NVT?'Niet van toepassing':q.type==='mc'?esc(plain(q.choices[a])):esc(a)+' '+q.unit;
+const fmtCorrect = q => q.type==='mc'?esc(plain(q.choices[q.correct])):nl(q.answer)+' '+q.unit;
+const plainQ = q => plain(q.text).slice(0,120);
+
+/* ===== Opslag ===== */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(KEY+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+let S = store.get('state', null);
+const save = () => store.set('state', S);
+
+/* ===== Uitslag doorsturen (ntfy) ===== */
+async function flushResults(){
+  const q=store.get('outbox',[]); if(!q.length) return;
+  const rest=[];
+  for(const msg of q){
+    try{ const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(msg)}); if(!r.ok) rest.push(msg); }
+    catch(e){ rest.push(msg); }
+  }
+  store.set('outbox',rest);
+  const el=document.getElementById('sendstate');
+  if(el) el.textContent = rest.length ? 'Uitslag nog niet doorgestuurd (geen verbinding?). Dat wordt later opnieuw geprobeerd.' : 'Uitslag doorgestuurd.';
+}
+function queueResult(){
+  const r=S.result;
+  const per=Object.keys(TOPICS).map(t=>`${TOPICS[t]}: ${r.per[t][0]}/${r.per[t][1]}${r.per[t][2]?` (+${r.per[t][2]} n.v.t.)`:''}`).join('\n');
+  const fout=[], nvt=[];
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT) nvt.push(`V${i+1} (${TOPICS[q.topic]}): ${plainQ(q)}`);
+    else if(!isCorrect(q,a)) fout.push(`V${i+1}: ${plainQ(q)}\n   gaf: ${isAnswered(a)?plain(fmtAnswer(q,a)):'niets'} — juist: ${plain(fmtCorrect(q))}`); });
+  const msg={topic:NTFY_TOPIC,
+    title:`Geschiedenis: ${r.score}/${r.counted} (${r.pct}%)${r.nvt?` · ${r.nvt} n.v.t.`:''}`,
+    message:(`${new Date(r.end).toLocaleString('nl-BE')} · duur ${r.min} min\n\n${per}`+
+      (nvt.length?`\n\nNiet van toepassing (telt niet mee):\n${nvt.join('\n')}`:'')+
+      (fout.length?`\n\nFout:\n${fout.join('\n')}`:'\n\nAlles juist!')).slice(0,3900),
+    tags:[r.pct>=50?'white_check_mark':'x'], priority:3};
+  const q=store.get('outbox',[]); q.push(msg); store.set('outbox',q);
+}
+
+/* ===== Schermen ===== */
+const app=document.getElementById('app');
+function render(){
+  if(!S || !S.questions) return renderStart();
+  if(S.finished) return S.reviewing ? renderReview() : renderResult();
+  renderQuestion();
+}
+function renderStart(){
+  const hist=store.get('hist',[]), n=Object.values(QUOTA).reduce((a,b)=>a+b,0);
+  app.innerHTML=`<div class="card">
+    <h2>Proefexamen</h2>
+    <p class="muted">Leerstof: deel 1 (werken met tijd, de domeinen, de wereld in kaart, historische bronnen) en deel 2 hoofdstuk 1 (van mensaap tot mens).</p>
+    <ul class="topics">${Object.keys(QUOTA).map(t=>`<li>${TOPICS[t]}: ${QUOTA[t]} vragen</li>`).join('')}</ul>
+    <p class="small muted">${n} vragen, geen tijdslimiet. Elk proefexamen heeft andere vragen. Je mag terugbladeren tot je indient.<br>
+    Krijg je een vraag over iets dat je <b>niet moest kennen</b>? Kies dan “Niet van toepassing”. Die vraag telt niet mee voor je score.</p>
+    <div class="row"><span></span><button class="pri" id="go">Start proefexamen</button></div>
+    ${hist.length?`<div class="hist"><b>Vorige pogingen</b><table class="tbl">${hist.slice(-8).reverse().map(h=>`<tr><td>${new Date(h.d).toLocaleDateString('nl-BE')} ${new Date(h.d).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}</td><td>${h.s}/${h.n} (${h.p}%)${h.v?` · ${h.v} n.v.t.`:''}</td></tr>`).join('')}</table></div>`:''}
+  </div>`;
+  document.getElementById('go').onclick=()=>{ S={questions:buildExam(), answers:[], cur:0, start:Date.now(), finished:false}; save(); render(); };
+}
+function renderQuestion(){
+  const n=S.questions.length, i=S.cur, q=S.questions[i], a=S.answers[i];
+  const answered=S.answers.filter(isAnswered).length;
+  const body = q.type==='mc'
+    ? `<div class="choices">${q.choices.map((c,k)=>`<button class="choice ${a===k?'sel':''}" data-k="${k}"><span class="k">${'ABCDE'[k]}</span><span>${c}</span></button>`).join('')}</div>`
+    : `<div class="numrow"><input type="text" inputmode="numeric" id="inp" placeholder="antwoord" value="${isAnswered(a)&&a!==NVT?esc(a):''}" autocomplete="off"><b>${q.unit}</b></div><div class="hint">Typ alleen het getal, de eenheid staat er al.</div>`;
+  app.innerHTML=`<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+   <div class="card">
+    <span class="tag">${TOPICS[q.topic]}</span>
+    <div class="muted small">Vraag ${i+1} van ${n}</div>
+    <div class="qtext">${q.text}</div>${q.svg||''}${body}
+    <button class="nvtbtn ${a===NVT?'sel':''}" id="nvt">${a===NVT?'✓ ':''}Niet van toepassing: dit moest ik niet kennen (telt niet mee)</button>
+    <div class="row"><button id="prev" ${i===0?'disabled':''}>← Vorige</button>
+      ${i<n-1?`<button class="pri" id="next">Volgende →</button>`:`<button class="pri" id="done">Indienen</button>`}</div>
+    <div class="dots">${S.questions.map((_,k)=>`<button data-go="${k}" class="${S.answers[k]===NVT?'nv':isAnswered(S.answers[k])?'dans':''} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div>
+   </div>`;
+  app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ S.answers[i]=+b.dataset.k; save(); renderQuestion(); });
+  const inp=document.getElementById('inp');
+  if(inp){ inp.oninput=()=>{ S.answers[i]=inp.value; save(); const d=document.querySelector(`[data-go="${i}"]`); d.classList.toggle('dans',isAnswered(inp.value)); };
+           inp.onkeydown=e=>{ if(e.key==='Enter') (document.getElementById('next')||document.getElementById('done')).click(); };
+           if(matchMedia('(pointer:fine)').matches) inp.focus(); }
+  document.getElementById('nvt').onclick=()=>{ S.answers[i]= S.answers[i]===NVT ? null : NVT; save(); renderQuestion(); };
+  const go=k=>{ S.cur=k; save(); renderQuestion(); window.scrollTo(0,0); };
+  document.getElementById('prev').onclick=()=>go(i-1);
+  const nx=document.getElementById('next'); if(nx) nx.onclick=()=>go(i+1);
+  const dn=document.getElementById('done'); if(dn) dn.onclick=finish;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+function finish(){
+  const n=S.questions.length, open=n-S.questions.filter((_,i)=>isAnswered(S.answers[i])).length;
+  if(open>0 && !confirm(`Je hebt nog ${open} vra${open>1?'gen':'ag'} niet beantwoord. Toch indienen?`)) return;
+  const per={}; Object.keys(TOPICS).forEach(t=>per[t]=[0,0,0]);
+  let score=0, nvt=0;
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT){ nvt++; per[q.topic][2]++; return; }
+    per[q.topic][1]++; if(isCorrect(q,a)){ score++; per[q.topic][0]++; } });
+  const counted=n-nvt, end=Date.now();
+  S.result={score, counted, nvt, pct:counted?Math.round(score/counted*100):0, per, end, min:Math.max(1,Math.round((end-S.start)/60000))};
+  S.finished=true; S.reviewing=false; save();
+  const h=store.get('hist',[]); h.push({d:end,s:score,n:counted,p:S.result.pct,v:nvt}); store.set('hist',h);
+  queueResult(); render(); window.scrollTo(0,0); flushResults();
+}
+function renderResult(){
+  const r=S.result, p=r.pct;
+  const col=p>=50?'var(--ok)':'var(--bad)', bg=p>=50?'var(--okbg)':'var(--badbg)';
+  const msg=!r.counted?'Je hebt alle vragen op “niet van toepassing” gezet.':p>=85?'Uitstekend!':p>=70?'Goed bezig!':p>=50?'Geslaagd, maar er is nog werk.':'Nog even oefenen. Bekijk zeker je fouten.';
+  app.innerHTML=`<div class="card">
+    <div class="score"><div class="ring" style="background:${bg};color:${col}">${r.score}/${r.counted}</div>
+      <div><h2>${p}%</h2><p>${msg}</p><p class="small muted">Duur: ${r.min} min${r.nvt?` · ${r.nvt} vra${r.nvt>1?'gen':'ag'} niet van toepassing (telt niet mee)`:''}</p></div></div>
+    <table class="tbl">${Object.keys(TOPICS).map(t=>`<tr><td>${TOPICS[t]}</td><td>${r.per[t][0]} / ${r.per[t][1]}${r.per[t][2]?` <span class="muted small">(+${r.per[t][2]} n.v.t.)</span>`:''}</td></tr>`).join('')}</table>
+    <div class="row"><button id="new">Nieuw proefexamen</button><button class="pri" id="rev">Bekijk mijn antwoorden</button></div>
+    <p class="small muted" id="sendstate"></p>
+  </div>`;
+  document.getElementById('rev').onclick=()=>{ S.reviewing=true; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+function renderReview(){
+  const r=S.result;
+  app.innerHTML=`<div class="card"><div class="row" style="margin-top:0"><b>Jouw antwoorden · ${r.score}/${r.counted}</b><button id="back">← Uitslag</button></div></div>`+
+   S.questions.map((q,i)=>{ const a=S.answers[i], nv=a===NVT, ok=!nv&&isCorrect(q,a);
+     const cls=nv?'nv':ok?'ok':'bad', verd=nv?'Niet van toepassing (telt niet mee)':ok?'✓ Juist':'✗ Fout';
+     return `<div class="card rev ${cls}"><span class="tag">${TOPICS[q.topic]}</span>
+       <div class="verd">Vraag ${i+1} · ${verd}</div>
+       <div class="qtext">${q.text}</div>${q.svg||''}
+       <div class="ans mine"><b>Jouw antwoord:</b> ${fmtAnswer(q,a)}</div>
+       ${ok?'':`<div class="ans right"><b>Juist antwoord:</b> ${fmtCorrect(q)}</div>`}
+       <div class="uitleg">${q.uitleg}</div></div>`; }).join('')+
+   `<div class="row"><button id="back2">← Uitslag</button><button class="pri" id="new">Nieuw proefexamen</button></div>`;
+  const back=()=>{ S.reviewing=false; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('back').onclick=back; document.getElementById('back2').onclick=back;
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+render();
+flushResults();
+</script>
+</body>
+</html>
